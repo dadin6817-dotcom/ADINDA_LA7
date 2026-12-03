@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StayNest — Smart Housing &amp; Rental Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-2: rgba(15, 23, 42, 0.85);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --violet: #8b5cf6;
+      --cyan: #06b6d4;
+      --pink: #ec4899;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(139, 92, 246, 0.24), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.20), transparent 38%),
+        radial-gradient(circle at 75% 88%, rgba(236, 72, 153, 0.13), transparent 40%),
+        var(--bg);
+    }
+
+    .hidden { display: none !important; }
+
+    /* ================= AUTH / LOGIN SCREEN ================= */
+    .auth-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .auth-grid {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (max-width: 840px) {
+      .auth-grid { grid-template-columns: 1fr; }
+      .auth-banner { display: none; }
+    }
+
+    .auth-banner {
+      padding: 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(155deg, rgba(139, 92, 246, 0.28), rgba(6, 182, 212, 0.16)),
+        rgba(9, 13, 24, 0.75);
+      border-right: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.85);
+    }
+
+    .brand span {
+      background: linear-gradient(135deg, #c084fc, #22d3ee, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .auth-banner h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 18px 0 12px;
+    }
+
+    .auth-banner p {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .feature-highlight {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+
+    .demo-box {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .auth-form-area {
+      padding: 40px 36px;
+    }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .role-tab {
+      border: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .role-tab.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.35);
+    }
+
+    .field { margin-bottom: 15px; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(10, 15, 28, 0.92);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: #a78bfa;
+    }
+
+    .btn-grad {
+      width: 100%;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      box-shadow: 0 10px 26px rgba(139, 92, 246, 0.35);
+      transition: transform 0.18s ease;
+    }
+
+    .btn-grad:hover { transform: translateY(-1px); }
+
+    .auth-switch-link {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .auth-switch-link a {
+      color: #38bdf8;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* ================= ADMIN DASHBOARD LAYOUT ================= */
+    .admin-shell {
+      display: grid;
+      grid-template-columns: 265px 1fr;
+      min-height: 100vh;
+    }
+
+    @media (max-width: 920px) {
+      .admin-shell { grid-template-columns: 1fr; }
+    }
+
+    .sidebar {
+      padding: 24px 18px;
+      background: rgba(9, 13, 24, 0.88);
+      border-right: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .nav-group-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 14px 12px 6px;
+      font-weight: 700;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.89rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: 0.2s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.26), rgba(6, 182, 212, 0.2));
+      border-color: rgba(167, 139, 250, 0.45);
+      color: #fff;
+    }
+
+    .main-area {
+      padding: 26px 28px 50px;
+      max-width: 1240px;
+      width: 100%;
+    }
+
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 22px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      margin-bottom: 24px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--violet), var(--pink));
+    }
+
+    .btn-logout {
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      backdrop-filter: blur(16px);
+    }
+
+    .stat-title { font-size: 0.83rem; color: var(--muted); margin-bottom: 8px; }
+    .stat-num { font-size: 1.95rem; font-weight: 800; }
+    .stat-note { font-size: 0.78rem; color: #34d399; margin-top: 6px; font-weight: 600; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .unit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .b-green { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3); }
+    .b-amber { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); }
+    .b-rose  { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(253, 164, 175, 0.3); }
+    .b-cyan  { background: rgba(6, 182, 212, 0.16); color: #67e8f9; border: 1px solid rgba(103, 232, 249, 0.3); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+
+    .btn-sm.ok { border-color: rgba(52, 211, 153, 0.45); color: #34d399; }
+    .btn-sm.del { border-color: rgba(244, 63, 94, 0.45); color: #fda4af; }
+
+    /* ================= TENANT / PENYEWA VIEW ================= */
+    .tenant-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 20px 52px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 99;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #34d399;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: 0.25s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. HALAMAN LOGIN & REGISTER ==================== -->
+  <div id="authView" class="auth-shell">
+    <div class="auth-grid">
+      <div class="auth-banner">
+        <div>
+          <div class="brand"><span class="brand-dot"></span><div>Stay<span>Nest.</span></div></div>
+          <h2>Hunian Nyaman, Booking &amp; Kelola Tanpa Drama ✨</h2>
+          <p>Platform manajemen kontrakan modern untuk penyewa dan pengelola properti. Masuk sesuai peranmu untuk mengatur jadwal sewa, unit, dan tagihan.</p>
+        </div>
+
+        <div class="feature-highlight">
+          ✦ Cek unit tersedia secara real-time<br>
+          ✦ Atur jadwal check-in &amp; check-out terstruktur<br>
+          ✦ Dashboard pengelolaan khusus Admin &amp; Penyewa
+        </div>
+      </div>
+
+      <div class="auth-form-area">
+        <div class="role-tabs">
+          <button type="button" id="loginTabPenyewa" class="role-tab active" onclick="setLoginRole('Penyewa')">Login Penyewa</button>
+          <button type="button" id="loginTabAdmin" class="role-tab" onclick="setLoginRole('Admin')">Login Admin</button>
+        </div>
+
+        <!-- Form Login -->
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <h3 id="authHeading" style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">Masuk sebagai Penyewa</h3>
+          <p id="authSubheading" style="color:var(--muted);font-size:0.86rem;margin-bottom:20px;">Gunakan username &amp; password akun penyewa kamu.</p>
+
+          <div class="field">
+            <label for="loginUsername">Username</label>
+            <input type="text" id="loginUsername" placeholder="Masukkan username" required />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Masukkan password" required />
+          </div>
+          <button type="submit" class="btn-grad">Masuk ke StayNest</button>
+
+          <div id="registerPrompt" class="auth-switch-link">
+            Belum punya akun penyewa? <a onclick="toggleRegister(true)">Daftar Akun Baru</a>
+          </div>
+        </form>
+
+        <!-- Form Daftar Penyewa Baru -->
+        <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+          <h3 style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">Daftar Akun Penyewa ✨</h3>
+          <p style="color:var(--muted);font-size:0.86rem;margin-bottom:18px;">Buat akun untuk booking unit kontrakan pilihanmu.</p>
+
+          <div class="field">
+            <label for="regNama">Nama Lengkap</label>
+            <input type="text" id="regNama" placeholder="Contoh: Raka Pratama" required />
+          </div>
+          <div class="field">
+            <label for="regHp">No. WhatsApp / HP</label>
+            <input type="text" id="regHp" placeholder="0812xxxxxxxx" required />
+          </div>
+          <div class="field">
+            <label for="regUser">Username Baru</label>
+            <input type="text" id="regUser" placeholder="raka" required />
+          </div>
+          <div class="field">
+            <label for="regPass">Password</label>
+            <input type="password" id="regPass" placeholder="Minimal 6 karakter" required />
+          </div>
+          <button type="submit" class="btn-grad">Buat Akun &amp; Masuk</button>
+
+          <div class="auth-switch-link">
+            Sudah punya akun? <a onclick="toggleRegister(false)">Kembali ke Login</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. DASHBOARD ADMIN LENGKAP ==================== -->
+  <div id="adminView" class="admin-shell hidden">
+    <aside class="sidebar">
+      <div>
+        <div class="brand" style="padding: 6px 10px 18px;"><span class="brand-dot"></span><div>Stay<span>Nest.</span></div></div>
+
+        <div class="nav-group-label">Menu Utama</div>
+        <button type="button" class="nav-item active" onclick="switchAdminMenu('overview', this)">📊 Dashboard Overview</button>
+        <button type="button" class="nav-item" onclick="switchAdminMenu('units', this)">🏠 Kelola Unit Kontrakan</button>
+        <button type="button" class="nav-item" onclick="switchAdminMenu('bookings', this)">📅 Jadwal &amp; Konfirmasi Booking</button>
+
+        <div class="nav-group-label">Manajemen &amp; Keuangan</div>
+        <button type="button" class="nav-item" onclick="switchAdminMenu('tenants', this)">👥 Data Penyewa</button>
+        <button type="button" class="nav-item" onclick="switchAdminMenu('payments', this)">💳 Pembayaran &amp; Tagihan</button>
+        <button type="button" class="nav-item" onclick="switchAdminMenu('admins', this)">🛡️ Kelola Akun Admin</button>
+      </div>
+
+      <div class="demo-box">
+        <div style="font-weight:700;color:#fff;">StayNest Admin v2.0</div>
+        <div style="margin-top:4px;">Mode kontrol penuh unit, penyewa, jadwal &amp; tagihan.</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="header-bar">
+        <div>
+          <h2 id="adminPageTitle" style="font-size:1.25rem;font-weight:800;">Dashboard Overview</h2>
+          <p style="color:var(--muted);font-size:0.84rem;">Ringkasan operasional kontrakan StayNest hari ini</p>
+        </div>
+        <div class="user-pill">
+          <div class="avatar" id="adminAvatar">A</div>
+          <div>
+            <div id="adminDisplayName" style="font-size:0.88rem;font-weight:700;">Admin StayNest</div>
+            <div style="font-size:0.75rem;color:#34d399;">● Administrator Aktif</div>
+          </div>
+          <button type="button" class="btn-logout" onclick="logout()">Keluar</button>
+        </div>
+      </div>
+
+      <!-- MENU 1: OVERVIEW -->
+      <section id="sec-overview">
+        <div class="stats-grid">
+          <div class="card">
+            <div class="stat-title">Total Unit Kontrakan</div>
+            <div class="stat-num" id="ovTotalUnit">0</div>
+            <div class="stat-note">Semua blok properti</div>
+          </div>
+          <div class="card">
+            <div class="stat-title">Unit Tersedia</div>
+            <div class="stat-num" id="ovAvailUnit">0</div>
+            <div class="stat-note">Siap huni bulan ini</div>
+          </div>
+          <div class="card">
+            <div class="stat-title">Booking Aktif / Menunggu</div>
+            <div class="stat-num" id="ovTotalBooking">0</div>
+            <div class="stat-note">Tercatat di sistem</div>
+          </div>
+          <div class="card">
+            <div class="stat-title">Pendapatan Terkonfirmasi</div>
+            <div class="stat-num" id="ovRevenue" style="font-size:1.55rem;">Rp 0</div>
+            <div class="stat-note">Status pembayaran lunas</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title"><span>Status Ketersediaan Unit</span></div>
+            <div id="ovUnitPreview"></div>
+          </div>
+          <div class="card">
+            <div class="section-title"><span>Booking Terbaru Masuk</span></div>
+            <div id="ovBookingPreview"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU 2: KELOLA UNIT KONTRAKAN -->
+      <section id="sec-units" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title"><span>Daftar Semua Unit</span></div>
+            <div id="adminUnitList"></div>
+          </div>
+          <div class="card">
+            <div class="section-title"><span>Tambah Unit Kontrakan Baru</span></div>
+            <form onsubmit="addUnit(event)">
+              <div class="field">
+                <label>Kode Unit</label>
+                <input type="text" id="newUnitKode" placeholder="Contoh: U-04" required />
+              </div>
+              <div class="field">
+                <label>Nama / Tipe Unit</label>
+                <input type="text" id="newUnitNama" placeholder="Contoh: Sky Loft C1" required />
+              </div>
+              <div class="field">
+                <label>Fasilitas Utama</label>
+                <input type="text" id="newUnitDetail" placeholder="2 KT • AC • Wi-Fi • Balkon" required />
+              </div>
+              <div class="field">
+                <label>Harga Sewa / Bulan (Angka)</label>
+                <input type="number" id="newUnitHarga" placeholder="1750000" required />
+              </div>
+              <button type="submit" class="btn-grad">+ Simpan Unit Baru</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU 3: JADWAL & KONFIRMASI BOOKING -->
+      <section id="sec-bookings" class="hidden">
+        <div class="card">
+          <div class="section-title"><span>Semua Jadwal &amp; Pengajuan Booking</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Penyewa</th>
+                  <th>Unit</th>
+                  <th>Check-in</th>
+                  <th>Check-out</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminBookingTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU 4: DATA PENYEWA -->
+      <section id="sec-tenants" class="hidden">
+        <div class="card">
+          <div class="section-title"><span>Database Akun Penyewa Terdaftar</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Lengkap</th>
+                  <th>Username</th>
+                  <th>No. WhatsApp</th>
+                  <th>Status Akun</th>
+                </tr>
+              </thead>
+              <tbody id="adminTenantTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU 5: PEMBAYARAN & TAGIHAN -->
+      <section id="sec-payments" class="hidden">
+        <div class="card">
+          <div class="section-title"><span>Monitoring Pembayaran Sewa</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Penyewa</th>
+                  <th>Unit</th>
+                  <th>Nominal</th>
+                  <th>Status Bayar</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminPaymentTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU 6: KELOLA AKUN ADMIN -->
+      <section id="sec-admins" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title"><span>Daftar Administrator</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Nama Lengkap</th><th>Username</th><th>Role</th></tr>
+                </thead>
+                <tbody id="adminAccountTable"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-title"><span>Tambah Admin Baru</span></div>
+            <form onsubmit="addAdminAccount(event)">
+              <div class="field">
+                <label>Nama Lengkap Admin</label>
+                <input type="text" id="newAdminNama" placeholder="Contoh: Adinda Aulia" required />
+              </div>
+              <div class="field">
+                <label>Username Admin</label>
+                <input type="text" id="newAdminUser" placeholder="adinda" required />
+              </div>
+              <div class="field">
+                <label>Password Admin</label>
+                <input type="password" id="newAdminPass" placeholder="Minimal 6 karakter" required />
+              </div>
+              <button type="submit" class="btn-grad">+ Tambah Akun Admin</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== 3. PORTAL PENYEWA ==================== -->
+  <div id="tenantView" class="tenant-wrap hidden">
+    <div class="header-bar">
+      <div class="brand"><span class="brand-dot"></span><div>Stay<span>Nest.</span></div></div>
+      <div class="user-pill">
+        <div class="avatar" id="tenantAvatar">P</div>
+        <div>
+          <div id="tenantDisplayName" style="font-size:0.88rem;font-weight:700;">Penyewa</div>
+          <div style="font-size:0.75rem;color:#38bdf8;">● Member Penyewa</div>
+        </div>
+        <button type="button" class="btn-logout" onclick="logout()">Keluar</button>
+      </div>
+    </div>
+
+    <div style="margin-bottom:24px;">
+      <h1 style="font-size:2rem;font-weight:800;margin-bottom:6px;">Pilih &amp; Booking Kontrakan Impianmu ✨</h1>
+      <p style="color:var(--muted);">Lihat unit yang tersedia secara real-time dan ajukan jadwal sewa langsung dari akunmu.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="section-title"><span>Katalog Unit Tersedia</span></div>
+        <div id="tenantUnitList"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>Ajukan Jadwal Booking</span></div>
+        <form onsubmit="tenantCreateBooking(event)">
+          <div class="field">
+            <label>Nama Pemesan</label>
+            <input type="text" id="tenantBookingName" readonly />
+          </div>
+          <div class="field">
+            <label>Pilih Unit Kontrakan</label>
+            <select id="tenantSelectUnit" required></select>
+          </div>
+          <div class="field">
+            <label>Tanggal Check-in</label>
+            <input type="date" id="tenantTglIn" value="2026-12-05" required />
+          </div>
+          <div class="field">
+            <label>Tanggal Check-out</label>
+            <input type="date" id="tenantTglOut" value="2027-01-05" required />
+          </div>
+          <button type="submit" class="btn-grad">Kirim Pengajuan Booking</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="section-title"><span>Riwayat &amp; Status Booking Saya</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Unit</th>
+              <th>Check-in</th>
+              <th>Check-out</th>
+              <th>Status Booking</th>
+              <th>Tagihan</th>
+            </tr>
+          </thead>
+          <tbody id="tenantBookingTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* ================= STATE DATA ================= */
+    let selectedLoginRole = 'Penyewa';
+    let currentUser = null;
+
+    const admins = [
+      { nama: 'Admin StayNest', username: 'admin', password: '123' },
+      { nama: 'Admin Utama', username: 'admin', password: 'admin123' }
+    ];
+
+    const tenants = [
+      { nama: 'Nadia Kusuma', username: 'nadia', password: 'penyewa123', hp: '0812-8899-1122' },
+      { nama: 'Raka Pratama', username: 'raka', password: '123', hp: '0857-4411-9090' }
+    ];
+
+    const units = [
+      { kode: 'U-01', nama: 'Nest Studio A1', detail: '1 KT • AC & Wi-Fi • Parkir Motor', harga: 1450000, status: 'Tersedia' },
+      { kode: 'U-02', nama: 'Corner Loft A2', detail: '2 KT • Ruang Tamu • Carport', harga: 1850000, status: 'Tersedia' },
+      { kode: 'U-03', nama: 'Minimalis Suite B1', detail: '1 KT • Balkon • Dapur Bersih', harga: 1600000, status: 'Terisi' }
+    ];
+
+    const bookings = [
+      {
+        id: 101,
+        username: 'nadia',
+        penyewa: 'Nadia Kusuma',
+        unit: 'Minimalis Suite B1',
+        harga: 1600000,
+        masuk: '2026-12-01',
+        keluar: '2027-03-01',
+        status: 'Dikonfirmasi',
+        bayar: 'Lunas'
+      }
+    ];
+
+    function formatRp(num) {
+      return 'Rp ' + Number(num).toLocaleString('id-ID');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    /* ================= LOGIN & REGISTER LOGIC ================= */
+    function setLoginRole(role) {
+      selectedLoginRole = role;
+      document.getElementById('loginTabPenyewa').classList.toggle('active', role === 'Penyewa');
+      document.getElementById('loginTabAdmin').classList.toggle('active', role === 'Admin');
+      toggleRegister(false);
+
+      document.getElementById('authHeading').textContent =
+        role === 'Admin' ? 'Masuk sebagai Admin' : 'Masuk sebagai Penyewa';
+      document.getElementById('authSubheading').textContent =
+        role === 'Admin'
+          ? 'Akses dashboard pengelolaan unit, jadwal, penyewa & tagihan.'
+          : 'Gunakan username & password akun penyewa kamu.';
+      document.getElementById('registerPrompt').classList.toggle('hidden', role === 'Admin');
+    }
+
+    function toggleRegister(showReg) {
+      document.getElementById('loginForm').classList.toggle('hidden', showReg);
+      document.getElementById('registerForm').classList.toggle('hidden', !showReg);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('loginUsername').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+
+      if (selectedLoginRole === 'Admin') {
+        const foundAdmin = admins.find(a => a.username === user && a.password === pass);
+        if (!foundAdmin) {
+          showToast('Username atau password Admin salah!');
+          return;
+        }
+        currentUser = { role: 'Admin', ...foundAdmin };
+        openAdminDashboard();
+      } else {
+        const foundTenant = tenants.find(t => t.username === user && t.password === pass);
+        if (!foundTenant) {
+          showToast('Username atau password Penyewa salah!');
+          return;
+        }
+        currentUser = { role: 'Penyewa', ...foundTenant };
+        openTenantPortal();
+      }
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const nama = document.getElementById('regNama').value.trim();
+      const hp = document.getElementById('regHp').value.trim();
+      const username = document.getElementById('regUser').value.trim();
+      const password = document.getElementById('regPass').value;
+
+      if (tenants.some(t => t.username === username)) {
+        showToast('Username sudah dipakai, pilih username lain.');
+        return;
+      }
+
+      const newTenant = { nama, username, password, hp };
+      tenants.push(newTenant);
+      currentUser = { role: 'Penyewa', ...newTenant };
+      showToast('Akun penyewa berhasil dibuat!');
+      openTenantPortal();
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('tenantView').classList.add('hidden');
+      document.getElementById('authView').classList.remove('hidden');
+      document.getElementById('loginPassword').value = '';
+    }
+
+    /* ================= ADMIN DASHBOARD ================= */
+    function openAdminDashboard() {
+      document.getElementById('authView').classList.add('hidden');
+      document.getElementById('tenantView').classList.add('hidden');
+      document.getElementById('adminView').classList.remove('hidden');
+
+      document.getElementById('adminDisplayName').textContent = currentUser.nama;
+      document.getElementById('adminAvatar').textContent = currentUser.nama.charAt(0).toUpperCase();
+      renderAdminAll();
+    }
+
+    function switchAdminMenu(menuKey, btnEl) {
+      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      const titles = {
+        overview: 'Dashboard Overview',
+        units: 'Kelola Unit Kontrakan',
+        bookings: 'Jadwal & Konfirmasi Booking',
+        tenants: 'Data Penyewa Terdaftar',
+        payments: 'Pembayaran & Tagihan Sewa',
+        admins: 'Kelola Akun Admin'
+      };
+      document.getElementById('adminPageTitle').textContent = titles[menuKey];
+
+      ['overview', 'units', 'bookings', 'tenants', 'payments', 'admins'].forEach(sec => {
+        document.getElementById('sec-' + sec).classList.toggle('hidden', sec !== menuKey);
+      });
+      renderAdminAll();
+    }
+
+    function addUnit(e) {
+      e.preventDefault();
+      const kode = document.getElementById('newUnitKode').value.trim();
+      const nama = document.getElementById('newUnitNama').value.trim();
+      const detail = document.getElementById('newUnitDetail').value.trim();
+      const harga = Number(document.getElementById('newUnitHarga').value);
+
+      units.push({ kode, nama, detail, harga, status: 'Tersedia' });
+      e.target.reset();
+      showToast('Unit baru berhasil ditambahkan!');
+      renderAdminAll();
+    }
+
+    function toggleUnitStatus(idx) {
+      units[idx].status = units[idx].status === 'Tersedia' ? 'Terisi' : 'Tersedia';
+      showToast('Status unit diperbarui.');
+      renderAdminAll();
+    }
+
+    function deleteUnit(idx) {
+      units.splice(idx, 1);
+      showToast('Unit dihapus.');
+      renderAdminAll();
+    }
+
+    function confirmBooking(id) {
+      const b = bookings.find(item => item.id === id);
+      if (!b) return;
+      b.status = 'Dikonfirmasi';
+      const u = units.find(unit => unit.nama === b.unit);
+      if (u) u.status = 'Terisi';
+      showToast('Booking berhasil dikonfirmasi!');
+      renderAdminAll();
+    }
+
+    function rejectBooking(id) {
+      const idx = bookings.findIndex(item => item.id === id);
+      if (idx !== -1) {
+        bookings.splice(idx, 1);
+        showToast('Pengajuan booking dihapus.');
+        renderAdminAll();
+      }
+    }
+
+    function markPaid(id) {
+      const b = bookings.find(item => item.id === id);
+      if (!b) return;
+      b.bayar = 'Lunas';
+      showToast('Tagihan ditandai Lunas!');
+      renderAdminAll();
+    }
+
+    function addAdminAccount(e) {
+      e.preventDefault();
+      const nama = document.getElementById('newAdminNama').value.trim();
+      const username = document.getElementById('newAdminUser').value.trim();
+      const password = document.getElementById('newAdminPass').value;
+
+      if (admins.some(a => a.username === username)) {
+        showToast('Username admin sudah terdaftar.');
+        return;
+      }
+      admins.push({ nama, username, password });
+      e.target.reset();
+      showToast('Akun admin baru berhasil ditambahkan!');
+      renderAdminAll();
+    }
+
+    function renderAdminAll() {
+      const availCount = units.filter(u => u.status === 'Tersedia').length;
+      const totalPaid = bookings
+        .filter(b => b.bayar === 'Lunas')
+        .reduce((sum, b) => sum + b.harga, 0);
+
+      document.getElementById('ovTotalUnit').textContent = units.length;
+      document.getElementById('ovAvailUnit').textContent = availCount;
+      document.getElementById('ovTotalBooking').textContent = bookings.length;
+      document.getElementById('ovRevenue').textContent = formatRp(totalPaid);
+
+      // Overview previews
+      document.getElementById('ovUnitPreview').innerHTML = units.map(u => `
+        <div class="unit-row">
+          <div>
+            <strong>${u.nama}</strong> <span style="color:var(--muted);font-size:0.8rem;">(${u.kode})</span>
+            <div style="color:var(--muted);font-size:0.82rem;margin-top:3px;">${formatRp(u.harga)} / bln</div>
+          </div>
+          <span class="badge ${u.status === 'Tersedia' ? 'b-green' : 'b-amber'}">${u.status}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('ovBookingPreview').innerHTML = bookings.map(b => `
+        <div class="unit-row">
+          <div>
+            <strong>${b.penyewa}</strong> — ${b.unit}
+            <div style="color:var(--muted);font-size:0.82rem;margin-top:3px;">${b.masuk} s/d ${b.keluar}</div>
+          </div>
+          <span class="badge ${b.status === 'Dikonfirmasi' ? 'b-green' : 'b-amber'}">${b.status}</span>
+        </div>
+      `).join('') || '<p style="color:var(--muted);font-size:0.88rem;">Belum ada jadwal booking.</p>';
+
+      // Menu Kelola Unit
+      document.getElementById('adminUnitList').innerHTML = units.map((u, idx) => `
+        <div class="unit-row">
+          <div>
+            <strong>${u.nama}</strong> <span style="color:var(--muted);font-size:0.8rem;">(${u.kode})</span>
+            <div style="color:var(--muted);font-size:0.82rem;margin-top:3px;">${u.detail}</div>
+            <div style="color:#67e8f9;font-size:0.85rem;font-weight:700;margin-top:4px;">${formatRp(u.harga)} / bln</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="margin-bottom:8px;">
+              <span class="badge ${u.status === 'Tersedia' ? 'b-green' : 'b-amber'}">${u.status}</span>
+            </div>
+            <button type="button" class="btn-sm" onclick="toggleUnitStatus(${idx})">Ubah Status</button>
+            <button type="button" class="btn-sm del" onclick="deleteUnit(${idx})">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Menu Jadwal Booking
+      document.getElementById('adminBookingTable').innerHTML = bookings.map(b => `
+        <tr>
+          <td><strong>${b.penyewa}</strong></td>
+          <td>${b.unit}</td>
+          <td>${b.masuk}</td>
+          <td>${b.keluar}</td>
+          <td><span class="badge ${b.status === 'Dikonfirmasi' ? 'b-green' : 'b-amber'}">${b.status}</span></td>
+          <td>
+            ${b.status !== 'Dikonfirmasi'
+              ? `<button type="button" class="btn-sm ok" onclick="confirmBooking(${b.id})">Konfirmasi</button>`
+              : ''}
+            <button type="button" class="btn-sm del" onclick="rejectBooking(${b.id})">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Menu Data Penyewa
+      document.getElementById('adminTenantTable').innerHTML = tenants.map(t => `
+        <tr>
+          <td><strong>${t.nama}</strong></td>
+          <td><code>${t.username}</code></td>
+          <td>${t.hp}</td>
+          <td><span class="badge b-cyan">Aktif</span></td>
+        </tr>
+      `).join('');
+
+      // Menu Pembayaran
+      document.getElementById('adminPaymentTable').innerHTML = bookings.map(b => `
+        <tr>
+          <td><strong>${b.penyewa}</strong></td>
+          <td>${b.unit}</td>
+          <td>${formatRp(b.harga)}</td>
+          <td><span class="badge ${b.bayar === 'Lunas' ? 'b-green' : 'b-rose'}">${b.bayar}</span></td>
+          <td>
+            ${b.bayar !== 'Lunas'
+              ? `<button type="button" class="btn-sm ok" onclick="markPaid(${b.id})">Tandai Lunas</button>`
+              : '<span style="color:var(--muted);font-size:0.8rem;">Terverifikasi</span>'}
+          </td>
+        </tr>
+      `).join('');
+
+      // Menu Kelola Admin
+      document.getElementById('adminAccountTable').innerHTML = admins.map(a => `
+        <tr>
+          <td><strong>${a.nama}</strong></td>
+          <td><code>${a.username}</code></td>
+          <td><span class="badge b-green">Admin</span></td>
+        </tr>
+      `).join('');
+    }
+
+    /* ================= TENANT / PENYEWA PORTAL ================= */
+    function openTenantPortal() {
+      document.getElementById('authView').classList.add('hidden');
+      document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('tenantView').classList.remove('hidden');
+
+      document.getElementById('tenantDisplayName').textContent = currentUser.nama;
+      document.getElementById('tenantAvatar').textContent = currentUser.nama.charAt(0).toUpperCase();
+      document.getElementById('tenantBookingName').value = currentUser.nama;
+      renderTenantPortal();
+    }
+
+    function tenantCreateBooking(e) {
+      e.preventDefault();
+      const unitNama = document.getElementById('tenantSelectUnit').value;
+      const masuk = document.getElementById('tenantTglIn').value;
+      const keluar = document.getElementById('tenantTglOut').value;
+
+      if (!unitNama) {
+        showToast('Maaf, semua unit sedang terisi.');
+        return;
+      }
+      if (keluar < masuk) {
+        showToast('Tanggal check-out tidak valid.');
+        return;
+      }
+
+      const unitObj = units.find(u => u.nama === unitNama);
+      bookings.unshift({
+        id: Date.now(),
+        username: currentUser.username,
+        penyewa: currentUser.nama,
+        unit: unitNama,
+        harga: unitObj ? unitObj.harga : 1500000,
+        masuk,
+        keluar,
+        status: 'Menunggu Konfirmasi',
+        bayar: 'Belum Bayar'
+      });
+
+      showToast('Pengajuan booking terkirim ke Admin!');
+      renderTenantPortal();
+    }
+
+    function renderTenantPortal() {
+      document.getElementById('tenantUnitList').innerHTML = units.map(u => `
+        <div class="unit-row">
+          <div>
+            <strong>${u.nama}</strong> <span style="color:var(--muted);font-size:0.8rem;">(${u.kode})</span>
+            <div style="color:var(--muted);font-size:0.82rem;margin-top:3px;">${u.detail}</div>
+            <div style="color:#67e8f9;font-size:0.86rem;font-weight:700;margin-top:4px;">${formatRp(u.harga)} / bln</div>
+          </div>
+          <span class="badge ${u.status === 'Tersedia' ? 'b-green' : 'b-amber'}">${u.status}</span>
+        </div>
+      `).join('');
+
+      const avail = units.filter(u => u.status === 'Tersedia');
+      document.getElementById('tenantSelectUnit').innerHTML = avail.length
+        ? avail.map(u => `<option value="${u.nama}">${u.nama} — ${formatRp(u.harga)}/bln</option>`).join('')
+        : `<option value="">Semua unit penuh</option>`;
+
+      const myBookings = bookings.filter(b => b.username === currentUser.username);
+      document.getElementById('tenantBookingTable').innerHTML = myBookings.map(b => `
+        <tr>
+          <td><strong>${b.unit}</strong></td>
+          <td>${b.masuk}</td>
+          <td>${b.keluar}</td>
+          <td><span class="badge ${b.status === 'Dikonfirmasi' ? 'b-green' : 'b-amber'}">${b.status}</span></td>
+          <td><span class="badge ${b.bayar === 'Lunas' ? 'b-green' : 'b-rose'}">${b.bayar}</span></td>
+        </tr>
+      `).join('') || `<tr><td colspan="5" style="color:var(--muted);">Kamu belum memiliki pengajuan booking.</td></tr>`;
+    }
+  </script>
+</body>
+</html>
